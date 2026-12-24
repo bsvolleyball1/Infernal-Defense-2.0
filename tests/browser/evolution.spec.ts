@@ -179,7 +179,7 @@ test('tier 2 action popover follows the selected tower', async ({ page }) => {
   await seed(page, engine.snapshot());
   await page.getByRole('button', { name: 'Purple, tier 2, dragon 1', exact: true }).click();
   await expect(page.locator('#upgrade')).toBeDisabled();
-  await page.getByRole('button', { name: /Blue, tier 1, dragon 2/ }).click();
+  await page.getByRole('button', { name: /Blue, tier 1, dragon 2/ }).press('Enter');
   await expect(page.locator('#mixBlue')).toBeEnabled();
   await expect(page.locator('#mixBlue')).toContainText('Blue 2');
 });
