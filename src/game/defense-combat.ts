@@ -21,8 +21,7 @@ function attackContext(state: GameState, tower: Tower, index: number): TowerCont
   const ice = 1 + blueCount * rankTotal(state, 'ice') * defenseRules.nonAttackRankBonus;
   const form = tower.evolution?.form;
   const rangeMultiplier =
-    (form === 'turquoise' && hasFormUpgrade(state, 'turquoise')) ||
-    (form === 'blue3' && hasFormUpgrade(state, 'blue3'))
+    (form === 'turquoise' && hasFormUpgrade(state, 'turquoise')) || (form === 'blue3' && hasFormUpgrade(state, 'blue3'))
       ? 3
       : 1;
   const baseRange = towerRange(tower) + (form === 'black' ? 40 : 0);

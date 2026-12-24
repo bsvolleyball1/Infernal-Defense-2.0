@@ -62,7 +62,9 @@ describe('authored mobile battlefields', () => {
           expect(end[1]).toBeCloseTo(midY);
           expect(end[0]).toBeGreaterThan(map.width * 0.85);
         }
-        const ys = routesFor(map).flat().map(([, y]) => y);
+        const ys = routesFor(map)
+          .flat()
+          .map(([, y]) => y);
         const ySpan = Math.max(...ys) - Math.min(...ys);
         const minFactor = level === 'twinCinder' ? 0.25 : map.mobileRouteScale ? 0.43 : 0.6;
         expect(ySpan, level).toBeGreaterThan(map.height * minFactor);
@@ -191,7 +193,9 @@ describe('authored mobile battlefields', () => {
     expect(egg.status).toBe('dropped');
     expect(egg.onReturnPath).toBe(true);
     expect(egg.progress).toBe(enemy.progress);
-    expect(entityPosition(state, { progress: egg.progress!, routeId: egg.routeId, onReturnPath: egg.onReturnPath })[1]).toBeCloseTo(275);
+    expect(
+      entityPosition(state, { progress: egg.progress!, routeId: egg.routeId, onReturnPath: egg.onReturnPath })[1],
+    ).toBeCloseTo(275);
     expect(() => validateState(state)).not.toThrow();
 
     // Escape along the center return path marks the egg escaped and keeps return-path speed reasonable.

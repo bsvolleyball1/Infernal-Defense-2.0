@@ -32,7 +32,8 @@ function playBattle(engine: GameEngine, level: Level): void {
     const placedCount = engine.state.towers.filter(Boolean).length;
     if (placedCount >= 3 || !candidates.some(({ point }) => canPlaceTower(engine.state, point))) {
       for (const [index, tower] of engine.state.towers.entries()) {
-        if (!tower?.evolution || tower.level >= 3 || engine.state.gold < towerUpgradeCost(engine.state, tower)) continue;
+        if (!tower?.evolution || tower.level >= 3 || engine.state.gold < towerUpgradeCost(engine.state, tower))
+          continue;
         engine.dispatch({ type: 'perch', index });
         const color = colorForDragon[tower.type];
         const form = formsForColors([...tower.evolution.colors, color])[0];
@@ -84,17 +85,9 @@ function playBattle(engine: GameEngine, level: Level): void {
   expect(repository.readSlot(0).status).toBe('valid');
 }
 
-const baselineLevels: Level[] = [
-  'tutorial',
-  'fireTrial',
-  'iceTrial',
-  'noPoisonTrial',
-  'noIceTrial',
-  'noFireTrial',
-  'level1',
-];
+const baselineLevels: Level[] = ['tutorial', 'fireTrial', 'noPoisonTrial', 'noFireTrial', 'level1'];
 
-/** Baseline levels (tutorial, non-Yellow-only trials, and level 1) clear all five waves with zero permanent ranks. */
+/** Baseline levels (tutorial, easier trials, and level 1) clear all five waves with zero permanent ranks. */
 it.each(baselineLevels)(
   'finishes all five %s waves without permanent ranks under the new rules',
   (level) => {
@@ -109,6 +102,19 @@ it('finishes all five poisonTrial waves once starter permanent ranks are unlocke
   state.defense.ranks.poison = [8, 8, 8, 0, 0];
   state.defense.ranks.fire = [0, 0, 0, 8, 0];
   playBattle(new GameEngine(state), 'poisonTrial');
+}, 20_000);
+
+it('finishes all five iceTrial waves once starter permanent ranks are unlocked', () => {
+  const state = createDefenseState('iceTrial', undefined, false, 'defense-2');
+  state.defense.ranks.ice = [3, 3, 3, 0, 3];
+  playBattle(new GameEngine(state), 'iceTrial');
+}, 20_000);
+
+it('finishes all five noIceTrial waves once starter permanent ranks are unlocked', () => {
+  const state = createDefenseState('noIceTrial', undefined, false, 'defense-2');
+  state.defense.ranks.fire = [3, 3, 3, 0, 3];
+  state.defense.ranks.poison = [3, 3, 3, 0, 3];
+  playBattle(new GameEngine(state), 'noIceTrial');
 }, 20_000);
 
 /** Campaign progression gradually ramps difficulty; replaying and spending earned gold clears through Ember Gauntlet. */

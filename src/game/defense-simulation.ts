@@ -24,7 +24,10 @@ export function stepDefense(state: DefenseBattle, elapsed: number): GameEvent[] 
     if (d.nextWaveDelay < 1e-7) {
       d.nextWaveDelay = null;
       countdownDt = Math.max(0, dt - remainingDelay);
-      if (d.countdown === null && (state.activeLevel === 'endless' || state.wave < waveCountForLevel(state.activeLevel)))
+      if (
+        d.countdown === null &&
+        (state.activeLevel === 'endless' || state.wave < waveCountForLevel(state.activeLevel))
+      )
         d.countdown = defenseRules.waveCountdownMs;
     }
   }

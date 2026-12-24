@@ -166,9 +166,7 @@ describe('level difficulty scaling', () => {
     const totalMonsters = (level: Level): number =>
       wavesForLevel(level).reduce((sum, wave) => sum + wave.reduce((wSum, [, count]) => wSum + count, 0), 0);
     const maxDifficulty = (level: Level): number =>
-      Math.max(
-        ...wavesForLevel(level).flatMap((wave) => wave.map(([kind]) => monsterDifficulty(kind))),
-      );
+      Math.max(...wavesForLevel(level).flatMap((wave) => wave.map(([kind]) => monsterDifficulty(kind))));
 
     for (let i = 1; i < mainCampaign.length; i++) {
       if (mainCampaign[i] !== 'glassLabyrinth') {

@@ -303,12 +303,9 @@ describe('evolved combat and exact persistence', () => {
   it('balances Tier 1 and beam sustained DPS while giving beams a discrete 100 ms fire rate', () => {
     const sustainedDps = (form: DragonForm) => (dragonForms[form].damage * 1000) / dragonForms[form].interval;
     expect([sustainedDps('red'), sustainedDps('blue'), sustainedDps('yellow')]).toEqual([8, 15, 10]);
-    expect([
-      sustainedDps('red2'),
-      sustainedDps('red3'),
-      sustainedDps('bloodRed'),
-      sustainedDps('white'),
-    ]).toEqual([15, 18, 35, 20]);
+    expect([sustainedDps('red2'), sustainedDps('red3'), sustainedDps('bloodRed'), sustainedDps('white')]).toEqual([
+      15, 18, 35, 20,
+    ]);
     for (const form of ['red', 'red2', 'red3', 'bloodRed', 'white'] as const) {
       expect(dragonForms[form].interval).toBe(100);
     }
@@ -887,7 +884,11 @@ describe('challenges and save validation', () => {
     expect(repo.readSlot(0).status).toBe('valid');
   });
   it('splits elemental resistance proportionally across dragon colors regardless of starting color', () => {
-    const damageTo = (kind: 'hellhound' | 'devil' | 'fury' | 'skeleton', source: 'fire' | 'ice' | 'poison', colors: DragonColor[]) => {
+    const damageTo = (
+      kind: 'hellhound' | 'devil' | 'fury' | 'skeleton',
+      source: 'fire' | 'ice' | 'poison',
+      colors: DragonColor[],
+    ) => {
       const state = battle('red');
       const enemy = createEnemy(state, kind, 1000, 0.01, 2);
       applyDamage(state, enemy, 100, source, [], colors);

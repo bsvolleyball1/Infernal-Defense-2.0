@@ -101,7 +101,9 @@ for (const viewport of [
   });
 }
 
-test('portrait rotates the battlefield between top and bottom HUD controls without blocking play', async ({ browser }) => {
+test('portrait rotates the battlefield between top and bottom HUD controls without blocking play', async ({
+  browser,
+}) => {
   const viewport = { width: 390, height: 844 };
   const context = await browser.newContext({ viewport, hasTouch: true });
   try {

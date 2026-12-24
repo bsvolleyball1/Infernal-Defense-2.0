@@ -259,7 +259,10 @@ export function renderChainLightning(use: EffectNodeFn, effect: DefenseVisual, s
     const r = (4 + 8 * (1 - fade)).toFixed(1);
     const path = points
       .slice(1)
-      .map((p) => `M${(p.x - Number(r)).toFixed(1)} ${p.y.toFixed(1)}a${r} ${r} 0 1 0 ${(Number(r) * 2).toFixed(1)} 0a${r} ${r} 0 1 0 ${(-Number(r) * 2).toFixed(1)} 0`)
+      .map(
+        (p) =>
+          `M${(p.x - Number(r)).toFixed(1)} ${p.y.toFixed(1)}a${r} ${r} 0 1 0 ${(Number(r) * 2).toFixed(1)} 0a${r} ${r} 0 1 0 ${(-Number(r) * 2).toFixed(1)} 0`,
+      )
       .join('');
     attr(nodes, 'd', path);
     attr(nodes, 'stroke', '#b7ffff');
@@ -267,12 +270,7 @@ export function renderChainLightning(use: EffectNodeFn, effect: DefenseVisual, s
   }
 }
 
-export function renderDragonAreaEffect(
-  use: EffectNodeFn,
-  effect: DefenseVisual,
-  simTime: number,
-  total: number,
-): void {
+export function renderDragonAreaEffect(use: EffectNodeFn, effect: DefenseVisual, simTime: number, total: number): void {
   const progress = clamp((total - effect.remaining) / Math.max(1, total), 0, 1);
   if (effect.shape === 'cone') renderBreathCone(use, effect, progress);
   else if (effect.shape === 'explosion') renderExplosion(use, effect, progress);

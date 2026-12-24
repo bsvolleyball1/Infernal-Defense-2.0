@@ -70,7 +70,10 @@ export function dragonPlacementCost(state: GameState, type: DragonType): number 
 
 export function towerUpgradeCost(state: GameState, tower: Tower): number {
   if (state.defense)
-    return discountedFoodCost(state, defenseRules.dragonUpgradeFood + (tower.level - 1) * defenseRules.dragonUpgradeFoodPerTier);
+    return discountedFoodCost(
+      state,
+      defenseRules.dragonUpgradeFood + (tower.level - 1) * defenseRules.dragonUpgradeFoodPerTier,
+    );
   return tower.level * battleRules.upgradeGoldPerLevel;
 }
 

@@ -209,9 +209,7 @@ export class MultiplayerRoomManager {
   private createRoom(clientId: string, rawMode: unknown, rawLevel: unknown, rawName: unknown): void {
     this.detachClient(clientId);
     const mode: MultiplayerMode = isMultiplayerMode(rawMode) ? rawMode : 'coop';
-    const level: MultiplayerLevel = isMultiplayerLevelForMode(rawLevel, mode)
-      ? rawLevel
-      : defaultLevelForMode(mode);
+    const level: MultiplayerLevel = isMultiplayerLevelForMode(rawLevel, mode) ? rawLevel : defaultLevelForMode(mode);
     const code = this.generateCode();
     const token = randomBytes(12).toString('hex');
     const slot: SeatSlot = {
@@ -378,12 +376,7 @@ export class MultiplayerRoomManager {
     this.broadcastSnapshots(room);
   }
 
-  private applyCoopCommand(
-    room: Room,
-    seat: PlayerSeat,
-    command: MultiplayerBattleCommand,
-    clientId: string,
-  ): void {
+  private applyCoopCommand(room: Room, seat: PlayerSeat, command: MultiplayerBattleCommand, clientId: string): void {
     const coop = room.coop;
     if (!coop) return;
     const state = coop.engine.state as DefenseBattle;
@@ -453,12 +446,7 @@ export class MultiplayerRoomManager {
     }
   }
 
-  private applyVsCommand(
-    room: Room,
-    seat: PlayerSeat,
-    command: MultiplayerBattleCommand,
-    clientId: string,
-  ): void {
+  private applyVsCommand(room: Room, seat: PlayerSeat, command: MultiplayerBattleCommand, clientId: string): void {
     const vs = room.vs;
     if (!vs) return;
     const engine = vs.engines[seat];

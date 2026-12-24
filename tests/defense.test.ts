@@ -843,4 +843,3 @@ describe('overlapping waves and post-spawn countdown', () => {
     expect(slowDemon.progress).toBe(1.05);
   });
 });
-

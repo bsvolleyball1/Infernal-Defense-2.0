@@ -254,12 +254,7 @@ export type GameCommand =
 export type DragonAttackVariant = 'beam' | 'wave';
 
 export type TrophyStat =
-  | 'eggStolen'
-  | 'spellCast'
-  | 'enemyFrozen'
-  | 'fireSpellKill'
-  | 'endlessWaveCleared'
-  | 'lastEnemyCarriedLastEgg';
+  'eggStolen' | 'spellCast' | 'enemyFrozen' | 'fireSpellKill' | 'endlessWaveCleared' | 'lastEnemyCarriedLastEgg';
 
 export type GameEvent =
   | { type: 'message'; text: string }

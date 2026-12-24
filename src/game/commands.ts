@@ -1,7 +1,13 @@
 import { createEvolutionTower, evolveTower } from './evolution';
 import { challengeAllowsDragon, challengeAllowsSpell } from '../content/maps';
 import { dragons } from '../content/catalog';
-import { allowedGameSpeeds, dragonPlacementCost, towerAttackInterval, towerSaleRefund, towerUpgradeCost } from './rules';
+import {
+  allowedGameSpeeds,
+  dragonPlacementCost,
+  towerAttackInterval,
+  towerSaleRefund,
+  towerUpgradeCost,
+} from './rules';
 import { startWave } from './waves';
 import type { DragonType, GameCommand, GameEvent, GameState, MonsterKind, Point, Tower } from './types';
 import { castSpell } from './spells';
@@ -139,10 +145,7 @@ function buyFormUpgrade(state: GameState, command: Extract<GameCommand, { type: 
   d.formUpgrades = [...current, command.form];
   const entry = formUpgrades.find((item) => item.form === command.form);
   const resetNote = highest.total > 0 ? ` · ${treeColorNames[highest.dragon]} upgrades reset` : '';
-  return [
-    { type: 'save' },
-    { type: 'message', text: `${entry?.name ?? command.form} mastery unlocked${resetNote}` },
-  ];
+  return [{ type: 'save' }, { type: 'message', text: `${entry?.name ?? command.form} mastery unlocked${resetNote}` }];
 }
 
 function setPaused(state: GameState, command: Extract<GameCommand, { type: 'pause' | 'resume' }>): GameEvent[] {
@@ -217,11 +220,7 @@ function isSandbox(state: GameState): boolean {
 
 function upgradeTower(state: GameState): GameEvent[] {
   const tower = state.selected === null ? null : state.towers[state.selected];
-  if (
-    !tower ||
-    tower.level >= levelCap(state) ||
-    (state.gold < towerUpgradeCost(state, tower) && !isSandbox(state))
-  )
+  if (!tower || tower.level >= levelCap(state) || (state.gold < towerUpgradeCost(state, tower) && !isSandbox(state)))
     return [];
   if (!isSandbox(state)) state.gold -= towerUpgradeCost(state, tower);
   const previousInterval = towerAttackInterval(tower);

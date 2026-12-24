@@ -13,11 +13,7 @@ import type {
   SimulationEngine,
   SpellKind,
 } from '../game/types';
-import {
-  buildRoomInviteUrl,
-  MultiplayerClient,
-  readRoomCodeFromUrl,
-} from '../services/multiplayer-client';
+import { buildRoomInviteUrl, MultiplayerClient, readRoomCodeFromUrl } from '../services/multiplayer-client';
 import {
   coopLevels,
   vsLevels,
@@ -29,11 +25,7 @@ import {
 } from '../services/multiplayer-protocol';
 import type { RenderBattleMeta } from '../ui/battle-view-model';
 import { element } from '../ui/dom';
-import {
-  renderMultiplayerBattleHud,
-  renderMultiplayerLobby,
-  renderMultiplayerSetup,
-} from '../ui/multiplayer-view';
+import { renderMultiplayerBattleHud, renderMultiplayerLobby, renderMultiplayerSetup } from '../ui/multiplayer-view';
 
 export interface MultiplayerControllerHooks {
   engine: Pick<SimulationEngine, 'state' | 'restore'>;
@@ -354,8 +346,7 @@ export class MultiplayerController {
     state.chosen = snap.status === 'playing' ? this.localChosen : null;
     state.selected = this.localSelected;
     if (state.defense) {
-      state.defense.targeting =
-        snap.status === 'playing' && state.phase === 'battle' ? this.localTargeting : null;
+      state.defense.targeting = snap.status === 'playing' && state.phase === 'battle' ? this.localTargeting : null;
       state.defense.preview = state.defense.targeting ? this.localPreview : null;
     }
     this.hooks.engine.restore(state);

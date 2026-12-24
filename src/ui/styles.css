@@ -1303,7 +1303,9 @@ main {
   border-radius: 6px;
   background: #172017;
   color: var(--ink);
-  font: 14px 'DM Mono', monospace;
+  font:
+    14px 'DM Mono',
+    monospace;
 }
 .mp-code-field input {
   text-transform: uppercase;
@@ -1434,4 +1436,3 @@ main {
     grid-template-columns: 1fr;
   }
 }
-

@@ -141,7 +141,13 @@ function renderFirePreImpact(pre: SVGGElement, effect: DefenseVisual, elapsed: n
   });
 }
 
-function renderFirePostImpact(post: SVGGElement, effect: DefenseVisual, elapsed: number, impactAt: number, total: number): void {
+function renderFirePostImpact(
+  post: SVGGElement,
+  effect: DefenseVisual,
+  elapsed: number,
+  impactAt: number,
+  total: number,
+): void {
   const postT = clamp((elapsed - impactAt) / Math.max(1, total - impactAt), 0, 1);
   const fade = 1 - postT;
   const flash = post.querySelector('.fire-flash');
@@ -256,12 +262,7 @@ export function renderPoisonSpell(use: EffectNodeFn, effect: DefenseVisual, simT
   });
 }
 
-export function renderIceSpell(
-  use: EffectNodeFn,
-  effect: DefenseVisual,
-  simTime: number,
-  total: number,
-): void {
+export function renderIceSpell(use: EffectNodeFn, effect: DefenseVisual, simTime: number, total: number): void {
   const group = use<SVGGElement>(`spell-ice-${effect.id}`, 'g', iceMarkup);
   const elapsed = Math.max(0, total - effect.remaining);
   const life = clamp(effect.remaining / total, 0, 1);
@@ -302,7 +303,11 @@ export function renderIceSpell(
     const fy = ((seed.y * height + simTime * seed.speed * 0.65) % (height + 40)) - 20;
     const spin = simTime * 0.08 * (i % 2 === 0 ? 1 : -1);
     const scale = seed.size * (0.75 + 0.25 * Math.sin(simTime * 0.005 + seed.phase));
-    attr(flake, 'transform', `translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${spin.toFixed(1)}) scale(${scale.toFixed(2)})`);
+    attr(
+      flake,
+      'transform',
+      `translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${spin.toFixed(1)}) scale(${scale.toFixed(2)})`,
+    );
     attr(flake, 'opacity', (0.78 * Math.min(1, life * 1.4)).toFixed(3));
   });
 }

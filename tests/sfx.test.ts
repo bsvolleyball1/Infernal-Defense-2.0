@@ -172,9 +172,22 @@ describe('unique SFX presets and simulation events', () => {
       resume: async () => {},
       suspend: async () => {},
       createGain: () => ({ gain: makeParam(), connect: () => {}, disconnect: () => {} }),
-      createBiquadFilter: () => ({ type: 'lowpass', frequency: makeParam(), Q: makeParam(), connect: () => {}, disconnect: () => {} }),
+      createBiquadFilter: () => ({
+        type: 'lowpass',
+        frequency: makeParam(),
+        Q: makeParam(),
+        connect: () => {},
+        disconnect: () => {},
+      }),
       createBuffer: (_c: number, len: number) => ({ getChannelData: () => new Float32Array(len) }),
-      createBufferSource: () => ({ buffer: null, connect: () => {}, disconnect: () => {}, start: () => {}, stop: () => {}, onended: null }),
+      createBufferSource: () => ({
+        buffer: null,
+        connect: () => {},
+        disconnect: () => {},
+        start: () => {},
+        stop: () => {},
+        onended: null,
+      }),
       createOscillator: () => {
         oscillatorCount++;
         return {
@@ -191,7 +204,13 @@ describe('unique SFX presets and simulation events', () => {
     const originalWindow = globalThis.window;
     const originalDocument = globalThis.document;
     Object.assign(globalThis, {
-      window: { AudioContext: class { constructor() { return fakeContext; } } },
+      window: {
+        AudioContext: class {
+          constructor() {
+            return fakeContext;
+          }
+        },
+      },
       document: { hidden: false },
     });
     try {

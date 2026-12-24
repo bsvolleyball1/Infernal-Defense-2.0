@@ -12,13 +12,7 @@ import {
   renderCurvedBeam,
   renderDragonAreaEffect,
 } from './dragon-attack-effects';
-import {
-  node,
-  renderFireRainSpell,
-  renderIceSpell,
-  renderPoisonSpell,
-  renderSpellPreview,
-} from './spell-effects';
+import { node, renderFireRainSpell, renderIceSpell, renderPoisonSpell, renderSpellPreview } from './spell-effects';
 
 function mapEdgeEndpoint(state: GameState, origin: Point, target: Point): Point {
   const dx = target.x - origin.x;
@@ -39,9 +33,7 @@ function mapEdgeEndpoint(state: GameState, origin: Point, target: Point): Point 
       const candidate = (boundary - origin.y) / dirY;
       if (Number.isFinite(candidate) && candidate < furthest && candidate > 0) furthest = candidate;
     }
-  return Number.isFinite(furthest)
-    ? { x: origin.x + dirX * furthest, y: origin.y + dirY * furthest }
-    : { ...target };
+  return Number.isFinite(furthest) ? { x: origin.x + dirX * furthest, y: origin.y + dirY * furthest } : { ...target };
 }
 
 /** Retained effect nodes: no frame-by-frame SVG reconstruction. */
@@ -131,7 +123,11 @@ export class DefenseEffects {
         const enemy = state.enemies.find((e) => e.id === id);
         if (!enemy) continue;
         const point = resolvePoint(enemy);
-        renderBeam(use, { id: `beam-${i}-${id}`, x1: p.x, y1: p.y - 18, x2: point.x, y2: point.y, color, variant }, simTime);
+        renderBeam(
+          use,
+          { id: `beam-${i}-${id}`, x1: p.x, y1: p.y - 18, x2: point.x, y2: point.y, color, variant },
+          simTime,
+        );
       }
     });
   }

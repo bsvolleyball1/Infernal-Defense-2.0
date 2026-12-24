@@ -54,7 +54,9 @@ export function isTowerGridCellBlocked(geometry: Battlefield, cell: TowerGridCel
   const right = cell.x + cell.width;
   const top = cell.y;
   const bottom = cell.y + cell.height;
-  const paths = geometry.returnPath ? [geometry.path, ...geometry.forks, geometry.returnPath] : [geometry.path, ...geometry.forks];
+  const paths = geometry.returnPath
+    ? [geometry.path, ...geometry.forks, geometry.returnPath]
+    : [geometry.path, ...geometry.forks];
   return paths.some((path) =>
     path.slice(0, -1).some(([x1, y1], index) => {
       const [x2, y2] = path[index + 1];

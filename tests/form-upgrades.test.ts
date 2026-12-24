@@ -124,7 +124,13 @@ describe('Tier 3 Mastery permanent upgrades', () => {
     repo.saveSlot(0, state, createJourney());
     const raw = JSON.parse(storage.raw.get('infernalDefense.save.0')!);
     // Place a grid-snapped tower directly on the road to trigger map mismatch recovery
-    raw.state.towers[0] = { type: 'fire', level: 1, cooldown: 0, position: { x: 25, y: 275 }, evolution: { colors: ['red'], form: 'red' } };
+    raw.state.towers[0] = {
+      type: 'fire',
+      level: 1,
+      cooldown: 0,
+      position: { x: 25, y: 275 },
+      evolution: { colors: ['red'], form: 'red' },
+    };
     storage.raw.set('infernalDefense.save.0', JSON.stringify(raw));
     expect(repo.readSlot(0).status).toBe('error');
     const recovered = repo.recoverSlot(0);

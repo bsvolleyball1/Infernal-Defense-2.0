@@ -170,7 +170,8 @@ export function tickEvolvedTower(
     ? { ...baseProfile, radius: (baseProfile.radius ?? 48) * 2 }
     : baseProfile;
   const targets = candidates.filter(formTargetable);
-  const damage = profile.damage * dragonDamageMultiplier(state, tower) * context.damageMultiplier * (doubleArea ? 2 : 1);
+  const damage =
+    profile.damage * dragonDamageMultiplier(state, tower) * context.damageMultiplier * (doubleArea ? 2 : 1);
   if (['beam', 'focus', 'mapBeam', 'shadeBeam'].includes(profile.ability)) {
     if (profile.ability === 'mapBeam') {
       if (!targets.length) {
@@ -403,9 +404,7 @@ function attackArea(
   });
   const originPoint = clampPoint(centered ? centerX : context.position.x, centered ? centerY : context.position.y);
   const disableTarget =
-    profile.ability === 'disable' && targetPosition
-      ? clampPoint(targetPosition[0], targetPosition[1])
-      : undefined;
+    profile.ability === 'disable' && targetPosition ? clampPoint(targetPosition[0], targetPosition[1]) : undefined;
   state.defense.visuals.push({
     id: state.nextEntityId++,
     kind: tower.type,
@@ -433,9 +432,7 @@ function attackArea(
               ? { points: [clampPoint(context.position.x, context.position.y - 18), disableTarget] }
               : {}),
           }
-        : profile.ability === 'explosion' ||
-            profile.ability === 'tar' ||
-            profile.ability === 'radius'
+        : profile.ability === 'explosion' || profile.ability === 'tar' || profile.ability === 'radius'
           ? { shape: profile.ability }
           : {}),
   });

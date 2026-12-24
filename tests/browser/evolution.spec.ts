@@ -73,7 +73,9 @@ test('evolving from Blue or Blue 2 into Black or White hides all charge circles'
   await page.locator('[data-type="ice"]').click();
   await clickMapAt(page, getMap('level1', 'defense-2').perches[0].x, getMap('level1', 'defense-2').perches[0].y);
   await page.locator('#mixBlue').click();
-  await expect(page.locator('#towers .tower-marker').first().locator('.tower-charge-orb[visibility="visible"]')).toHaveCount(2);
+  await expect(
+    page.locator('#towers .tower-marker').first().locator('.tower-charge-orb[visibility="visible"]'),
+  ).toHaveCount(2);
   await page.locator('#directUpgradeChoices [data-upgrade-form="black"]').click();
 
   const indicator = page.locator('#towers .tower-marker').first().locator('.tower-charge-indicator');

@@ -27,7 +27,9 @@ export function mobileBattlefieldArtwork(map: Battlefield, tutorial: boolean): s
           (route, i) =>
             `<path d="${route}" fill="none" stroke="${border}" stroke-width="36" stroke-linejoin="round" stroke-linecap="round"/><path id="battle-route${i ? '-' + i : ''}" class="battle-route" data-route="${i}" d="${route}" fill="none" stroke="${mid}" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/><path d="${route}" fill="none" stroke="${core}" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>`,
         )
-        .join('')}<path d="${returnD}" fill="none" stroke="${border}" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/><path id="battle-return-route" class="battle-route" data-return-route="true" d="${returnD}" fill="none" stroke="${mid}" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/><path d="${returnD}" fill="none" stroke="${core}" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>`
+        .join(
+          '',
+        )}<path d="${returnD}" fill="none" stroke="${border}" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/><path id="battle-return-route" class="battle-route" data-return-route="true" d="${returnD}" fill="none" stroke="${mid}" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/><path d="${returnD}" fill="none" stroke="${core}" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>`
     : routes
         .map(
           (route, i) =>
@@ -54,7 +56,9 @@ export function mobileBattlefieldArtwork(map: Battlefield, tutorial: boolean): s
       ? `<path d="M0 ${h}H${w}V${h - 21}L${w * 0.8} ${h - 35} ${w * 0.6} ${h - 15} ${w * 0.4} ${h - 38} ${w * 0.2} ${h - 20} 0 ${h - 35}Z" fill="${colors[2]}"/>`
       : '';
   const edgeTrees = [
-    ...(topMargin >= 50 ? [0.18, 0.69, 0.96].map((x) => `<use href="#${tree}" x="${w * x}" y="${topMargin - 20}"/>`) : []),
+    ...(topMargin >= 50
+      ? [0.18, 0.69, 0.96].map((x) => `<use href="#${tree}" x="${w * x}" y="${topMargin - 20}"/>`)
+      : []),
     ...(bottomMargin >= 50 ? [0.05, 0.33, 0.83].map((x) => `<use href="#${tree}" x="${w * x}" y="${h - 35}"/>`) : []),
   ].join('');
   return `<defs>

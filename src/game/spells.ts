@@ -36,8 +36,7 @@ export function castSpell(state: GameState, spell: SpellKind, point: Point | und
       slowAndStun;
     for (const e of state.enemies)
       if (!enemyTraits(e.kind).spellImmune || (e.abilityDisabled ?? 0) > 0) {
-        if (d.mode !== 'sandbox' && (e.frozen ?? 0) <= 0)
-          events.push({ type: 'trophyStat', stat: 'enemyFrozen' });
+        if (d.mode !== 'sandbox' && (e.frozen ?? 0) <= 0) events.push({ type: 'trophyStat', stat: 'enemyFrozen' });
         e.frozen = Math.max(e.frozen ?? 0, freezeDuration);
       }
     d.visuals.push({

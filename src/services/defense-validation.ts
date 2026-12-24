@@ -20,7 +20,10 @@ function point(value: unknown, width: number, height: number): void {
   check(finite(value.x, 0, width) && finite(value.y, 0, height), 'Invalid spell coordinates.');
 }
 
-export function validateDefense(value: unknown, mapSize?: { width: number; height: number }): asserts value is DefenseState {
+export function validateDefense(
+  value: unknown,
+  mapSize?: { width: number; height: number },
+): asserts value is DefenseState {
   record(value);
   check(['defense-1', 'defense-2'].includes(value.ruleset as string), 'Unknown combat ruleset.');
   let width = mapSize?.width ?? 700,
@@ -116,9 +119,7 @@ export function validateDefense(value: unknown, mapSize?: { width: number; heigh
         finite(visual.remaining, 0, 3000) &&
         finite(visual.radius, 0, 10000) &&
         (visual.shape === undefined ||
-          ['cone', 'chain', 'wave', 'explosion', 'tar', 'radius', 'disable'].includes(
-            visual.shape as string,
-          )) &&
+          ['cone', 'chain', 'wave', 'explosion', 'tar', 'radius', 'disable'].includes(visual.shape as string)) &&
         (visual.shape !== 'chain' || Array.isArray(visual.points)) &&
         (visual.length === undefined || finite(visual.length, 0, 10000)) &&
         (visual.directionX === undefined || finite(visual.directionX, -1, 1)) &&
@@ -143,11 +144,7 @@ export function validateDefenseEntities(state: GameState): void {
       check(tower.level <= (d.ruleset === 'defense-2' ? 3 : 6), 'Dragon exceeds this battle tier cap.');
       if (tower.charges !== undefined)
         check(
-          integer(
-            tower.charges,
-            0,
-            (tower.evolution ? (dragonForms[tower.evolution.form].count ?? 1) : 3),
-          ),
+          integer(tower.charges, 0, tower.evolution ? (dragonForms[tower.evolution.form].count ?? 1) : 3),
           'Invalid ice charges.',
         );
       if (tower.evolution)

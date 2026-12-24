@@ -78,10 +78,7 @@ export interface PlacedTowerView {
 }
 
 /** One placed dragon, with its map position already resolved. */
-export function presentPlacedTowers(
-  state: GameState,
-  towerOwners?: ('me' | 'partner' | null)[],
-): PlacedTowerView[] {
+export function presentPlacedTowers(state: GameState, towerOwners?: ('me' | 'partner' | null)[]): PlacedTowerView[] {
   const inactive = state.phase === 'won' || state.phase === 'lost' || state.paused;
   return state.towers.flatMap((tower, index) => {
     if (!tower) return [];
@@ -187,7 +184,8 @@ function summonPositions(state: GameState): Point[] {
 export function presentSummon(state: GameState): SummonControlView {
   const defense = state.defense;
   const visible =
-    defense?.mode === 'journey' && (state.phase === 'ready' || (state.phase === 'battle' && defense.countdown !== null));
+    defense?.mode === 'journey' &&
+    (state.phase === 'ready' || (state.phase === 'battle' && defense.countdown !== null));
   const countdown = defense?.countdown ?? null;
   const remaining = countdown === null ? 0 : Math.max(0, Math.min(1, countdown / defenseRules.waveCountdownMs));
   const seconds = Math.ceil((countdown ?? 0) / 1000);

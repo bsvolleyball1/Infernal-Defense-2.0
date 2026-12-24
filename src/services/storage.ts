@@ -93,13 +93,17 @@ function buildRecoveredSave(value: unknown, mapLayout?: MobileMapLayout): SaveDa
     const knownMonsters = Array.isArray(state.knownMonsters)
       ? [
           ...new Set(
-            state.knownMonsters.filter((kind): kind is string => typeof kind === 'string' && Object.hasOwn(monsters, kind)),
+            state.knownMonsters.filter(
+              (kind): kind is string => typeof kind === 'string' && Object.hasOwn(monsters, kind),
+            ),
           ),
         ]
       : [];
     const rawRanks = rawDefense?.ranks as Record<string, unknown> | undefined;
     const cleanRankRow = (row: unknown): number[] =>
-      Array.isArray(row) && (row.length === 5 || row.length === 6) && row.every((n) => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0 && n <= 1000)
+      Array.isArray(row) &&
+      (row.length === 5 || row.length === 6) &&
+      row.every((n) => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0 && n <= 1000)
         ? [...row]
         : [0, 0, 0, 0, 0];
     const ranks = {

@@ -220,8 +220,7 @@ function awardDefeatedDefenseWaves(state: DefenseBattle, boardClear: boolean, ev
     const wave = cleared[i];
     if (d.activeWaves) d.activeWaves = d.activeWaves.filter((w) => w !== wave);
     state.gold += waveReward(wave);
-    if (endless && d.mode !== 'sandbox')
-      events.push({ type: 'trophyStat', stat: 'endlessWaveCleared', value: wave });
+    if (endless && d.mode !== 'sandbox') events.push({ type: 'trophyStat', stat: 'endlessWaveCleared', value: wave });
     const isFinalWave = !endless && state.wave >= totalWaves(state) && boardClear && i === cleared.length - 1;
     events.push({
       type: 'message',

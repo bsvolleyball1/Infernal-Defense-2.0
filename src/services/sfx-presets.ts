@@ -33,7 +33,14 @@ export const baseDragonAttackRecipes: Record<BaseAttackSoundKey, SfxRecipe> = {
   fire: {
     minIntervalSec: 0.08,
     tones: [
-      { waveform: 'sawtooth', startHz: 460, endHz: 690, durationSec: 0.09, gain: 0.036, filter: { type: 'bandpass', startHz: 1100, q: 1.5 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 460,
+        endHz: 690,
+        durationSec: 0.09,
+        gain: 0.036,
+        filter: { type: 'bandpass', startHz: 1100, q: 1.5 },
+      },
       { waveform: 'triangle', startHz: 240, endHz: 350, durationSec: 0.08, gain: 0.025 },
     ],
     noise: { filterType: 'bandpass', freqHz: 1650, q: 1.1, durationSec: 0.08, gain: 0.024 },
@@ -41,7 +48,14 @@ export const baseDragonAttackRecipes: Record<BaseAttackSoundKey, SfxRecipe> = {
   fireBeam: {
     minIntervalSec: 0.22,
     tones: [
-      { waveform: 'sawtooth', startHz: 310, endHz: 390, durationSec: 0.14, gain: 0.028, filter: { type: 'lowpass', startHz: 1350 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 310,
+        endHz: 390,
+        durationSec: 0.14,
+        gain: 0.028,
+        filter: { type: 'lowpass', startHz: 1350 },
+      },
       { waveform: 'triangle', startHz: 620, endHz: 540, durationSec: 0.11, gain: 0.016 },
     ],
     noise: { filterType: 'bandpass', freqHz: 1900, q: 1.8, durationSec: 0.12, gain: 0.02 },
@@ -49,7 +63,14 @@ export const baseDragonAttackRecipes: Record<BaseAttackSoundKey, SfxRecipe> = {
   fireWave: {
     minIntervalSec: 0.18,
     tones: [
-      { waveform: 'sawtooth', startHz: 195, endHz: 78, durationSec: 0.24, gain: 0.048, filter: { type: 'lowpass', startHz: 920, endHz: 260 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 195,
+        endHz: 78,
+        durationSec: 0.24,
+        gain: 0.048,
+        filter: { type: 'lowpass', startHz: 920, endHz: 260 },
+      },
       { waveform: 'triangle', startHz: 390, endHz: 160, durationSec: 0.19, gain: 0.028 },
     ],
     noise: { filterType: 'lowpass', freqHz: 860, durationSec: 0.22, gain: 0.04 },
@@ -72,36 +93,79 @@ export const evolvedDragonAttackRecipes: Record<DragonForm, SfxRecipe> = {
   red: {
     minIntervalSec: 0.2,
     tones: [
-      { waveform: 'sawtooth', startHz: 480, endHz: 630, durationSec: 0.11, gain: 0.03, filter: { type: 'bandpass', startHz: 1400, q: 1.4 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 480,
+        endHz: 630,
+        durationSec: 0.11,
+        gain: 0.03,
+        filter: { type: 'bandpass', startHz: 1400, q: 1.4 },
+      },
     ],
     noise: { filterType: 'highpass', freqHz: 2400, durationSec: 0.08, gain: 0.015 },
   },
   red2: {
     minIntervalSec: 0.2,
     tones: [
-      { waveform: 'sawtooth', startHz: 520, endHz: 710, durationSec: 0.12, gain: 0.028, filter: { type: 'bandpass', startHz: 1600, q: 1.5 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 520,
+        endHz: 710,
+        durationSec: 0.12,
+        gain: 0.028,
+        filter: { type: 'bandpass', startHz: 1600, q: 1.5 },
+      },
       { waveform: 'triangle', startHz: 780, endHz: 1020, durationSec: 0.09, gain: 0.018, delaySec: 0.025 },
     ],
   },
   red3: {
     minIntervalSec: 0.22,
     tones: [
-      { waveform: 'sawtooth', startHz: 440, endHz: 660, durationSec: 0.13, gain: 0.03, filter: { type: 'lowpass', startHz: 1800 } },
-      { waveform: 'sawtooth', startHz: 660, endHz: 990, durationSec: 0.1, gain: 0.018, delaySec: 0.018, filter: { type: 'lowpass', startHz: 2200 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 440,
+        endHz: 660,
+        durationSec: 0.13,
+        gain: 0.03,
+        filter: { type: 'lowpass', startHz: 1800 },
+      },
+      {
+        waveform: 'sawtooth',
+        startHz: 660,
+        endHz: 990,
+        durationSec: 0.1,
+        gain: 0.018,
+        delaySec: 0.018,
+        filter: { type: 'lowpass', startHz: 2200 },
+      },
     ],
     echoes: { count: 1, gapSec: 0.04, pitchRatio: 1.25, gainDecay: 0.65 },
   },
   bloodRed: {
     minIntervalSec: 0.22,
     tones: [
-      { waveform: 'sawtooth', startHz: 185, endHz: 315, durationSec: 0.16, gain: 0.036, filter: { type: 'bandpass', startHz: 680, endHz: 1300, q: 2.8 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 185,
+        endHz: 315,
+        durationSec: 0.16,
+        gain: 0.036,
+        filter: { type: 'bandpass', startHz: 680, endHz: 1300, q: 2.8 },
+      },
       { waveform: 'sine', startHz: 910, endHz: 1180, durationSec: 0.13, gain: 0.016 },
     ],
   },
   purple: {
     minIntervalSec: 0.12,
     tones: [
-      { waveform: 'sawtooth', startHz: 270, endHz: 590, durationSec: 0.18, gain: 0.034, filter: { type: 'bandpass', startHz: 950, endHz: 1850, q: 2.2 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 270,
+        endHz: 590,
+        durationSec: 0.18,
+        gain: 0.034,
+        filter: { type: 'bandpass', startHz: 950, endHz: 1850, q: 2.2 },
+      },
       { waveform: 'sine', startHz: 540, endHz: 420, durationSec: 0.15, gain: 0.02, delaySec: 0.02 },
     ],
     noise: { filterType: 'bandpass', freqHz: 1350, q: 1.4, durationSec: 0.16, gain: 0.026 },
@@ -109,7 +173,14 @@ export const evolvedDragonAttackRecipes: Record<DragonForm, SfxRecipe> = {
   orange: {
     minIntervalSec: 0.14,
     tones: [
-      { waveform: 'sawtooth', startHz: 175, endHz: 58, durationSec: 0.2, gain: 0.048, filter: { type: 'lowpass', startHz: 780, endHz: 190 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 175,
+        endHz: 58,
+        durationSec: 0.2,
+        gain: 0.048,
+        filter: { type: 'lowpass', startHz: 780, endHz: 190 },
+      },
       { waveform: 'triangle', startHz: 350, endHz: 110, durationSec: 0.14, gain: 0.026 },
     ],
     noise: { filterType: 'lowpass', freqHz: 950, durationSec: 0.19, gain: 0.038 },
@@ -134,7 +205,14 @@ export const evolvedDragonAttackRecipes: Record<DragonForm, SfxRecipe> = {
   green: {
     minIntervalSec: 0.09,
     tones: [
-      { waveform: 'sawtooth', startHz: 410, endHz: 225, durationSec: 0.11, gain: 0.026, filter: { type: 'bandpass', startHz: 1250, q: 2.5 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 410,
+        endHz: 225,
+        durationSec: 0.11,
+        gain: 0.026,
+        filter: { type: 'bandpass', startHz: 1250, q: 2.5 },
+      },
     ],
     noise: { filterType: 'highpass', freqHz: 2700, durationSec: 0.1, gain: 0.022 },
   },
@@ -151,7 +229,16 @@ export const evolvedDragonAttackRecipes: Record<DragonForm, SfxRecipe> = {
   },
   yellow3: {
     minIntervalSec: 0.09,
-    tones: [{ waveform: 'sawtooth', startHz: 750, endHz: 530, durationSec: 0.06, gain: 0.024, filter: { type: 'lowpass', startHz: 2200 } }],
+    tones: [
+      {
+        waveform: 'sawtooth',
+        startHz: 750,
+        endHz: 530,
+        durationSec: 0.06,
+        gain: 0.024,
+        filter: { type: 'lowpass', startHz: 2200 },
+      },
+    ],
     echoes: { count: 2, gapSec: 0.032, pitchRatio: 1.12, gainDecay: 0.72 },
   },
   pink: {
@@ -173,7 +260,14 @@ export const evolvedDragonAttackRecipes: Record<DragonForm, SfxRecipe> = {
     minIntervalSec: 0.2,
     tones: [
       { waveform: 'triangle', startHz: 96, endHz: 38, durationSec: 0.24, gain: 0.058 },
-      { waveform: 'sawtooth', startHz: 132, endHz: 52, durationSec: 0.18, gain: 0.03, filter: { type: 'lowpass', startHz: 280 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 132,
+        endHz: 52,
+        durationSec: 0.18,
+        gain: 0.03,
+        filter: { type: 'lowpass', startHz: 280 },
+      },
     ],
     noise: { filterType: 'lowpass', freqHz: 320, durationSec: 0.24, gain: 0.042 },
     echoes: { count: 1, gapSec: 0.075, pitchRatio: 0.82, gainDecay: 0.65 },
@@ -189,7 +283,14 @@ export const evolvedDragonAttackRecipes: Record<DragonForm, SfxRecipe> = {
   turquoise: {
     minIntervalSec: 0.14,
     tones: [
-      { waveform: 'sawtooth', startHz: 1280, endHz: 520, durationSec: 0.08, gain: 0.028, filter: { type: 'bandpass', startHz: 2300, q: 2 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 1280,
+        endHz: 520,
+        durationSec: 0.08,
+        gain: 0.028,
+        filter: { type: 'bandpass', startHz: 2300, q: 2 },
+      },
     ],
     noise: { filterType: 'highpass', freqHz: 3400, durationSec: 0.09, gain: 0.022 },
     echoes: { count: 2, gapSec: 0.038, pitchRatio: 0.86, gainDecay: 0.78 },
@@ -222,28 +323,56 @@ export const monsterDeathRecipes: Record<MonsterKind, SfxRecipe> = {
   demon: {
     minIntervalSec: 0.1,
     tones: [
-      { waveform: 'sawtooth', startHz: 135, endHz: 48, durationSec: 0.22, gain: 0.044, filter: { type: 'lowpass', startHz: 460, endHz: 150 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 135,
+        endHz: 48,
+        durationSec: 0.22,
+        gain: 0.044,
+        filter: { type: 'lowpass', startHz: 460, endHz: 150 },
+      },
       { waveform: 'triangle', startHz: 95, endHz: 42, durationSec: 0.18, gain: 0.032 },
     ],
   },
   hellhound: {
     minIntervalSec: 0.08,
     tones: [
-      { waveform: 'sawtooth', startHz: 470, endHz: 155, durationSec: 0.14, gain: 0.036, filter: { type: 'bandpass', startHz: 1100, q: 1.6 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 470,
+        endHz: 155,
+        durationSec: 0.14,
+        gain: 0.036,
+        filter: { type: 'bandpass', startHz: 1100, q: 1.6 },
+      },
     ],
     noise: { filterType: 'bandpass', freqHz: 1850, q: 1.5, durationSec: 0.11, gain: 0.024 },
   },
   fury: {
     minIntervalSec: 0.08,
     tones: [
-      { waveform: 'sawtooth', startHz: 980, endHz: 340, durationSec: 0.14, gain: 0.03, filter: { type: 'bandpass', startHz: 1900, q: 2 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 980,
+        endHz: 340,
+        durationSec: 0.14,
+        gain: 0.03,
+        filter: { type: 'bandpass', startHz: 1900, q: 2 },
+      },
       { waveform: 'sine', startHz: 1440, endHz: 520, durationSec: 0.12, gain: 0.018 },
     ],
   },
   devil: {
     minIntervalSec: 0.11,
     tones: [
-      { waveform: 'square', startHz: 112, endHz: 44, durationSec: 0.23, gain: 0.032, filter: { type: 'lowpass', startHz: 360 } },
+      {
+        waveform: 'square',
+        startHz: 112,
+        endHz: 44,
+        durationSec: 0.23,
+        gain: 0.032,
+        filter: { type: 'lowpass', startHz: 360 },
+      },
       { waveform: 'triangle', startHz: 168, endHz: 66, durationSec: 0.2, gain: 0.03 },
     ],
   },
@@ -257,9 +386,7 @@ export const monsterDeathRecipes: Record<MonsterKind, SfxRecipe> = {
   },
   gargoyle: {
     minIntervalSec: 0.1,
-    tones: [
-      { waveform: 'triangle', startHz: 195, endHz: 72, durationSec: 0.14, gain: 0.044 },
-    ],
+    tones: [{ waveform: 'triangle', startHz: 195, endHz: 72, durationSec: 0.14, gain: 0.044 }],
     noise: { filterType: 'bandpass', freqHz: 1150, q: 1.4, durationSec: 0.12, gain: 0.034 },
     echoes: { count: 2, gapSec: 0.042, pitchRatio: 0.78, gainDecay: 0.72 },
   },
@@ -286,7 +413,14 @@ export const monsterDeathRecipes: Record<MonsterKind, SfxRecipe> = {
   necromancer: {
     minIntervalSec: 0.11,
     tones: [
-      { waveform: 'sawtooth', startHz: 310, endHz: 115, durationSec: 0.19, gain: 0.032, filter: { type: 'lowpass', startHz: 750 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 310,
+        endHz: 115,
+        durationSec: 0.19,
+        gain: 0.032,
+        filter: { type: 'lowpass', startHz: 750 },
+      },
       { waveform: 'sine', startHz: 930, endHz: 440, durationSec: 0.18, gain: 0.02, delaySec: 0.03 },
     ],
     echoes: { count: 1, gapSec: 0.065, pitchRatio: 0.72, gainDecay: 0.65 },
@@ -294,7 +428,14 @@ export const monsterDeathRecipes: Record<MonsterKind, SfxRecipe> = {
   zombieTrain: {
     minIntervalSec: 0.14,
     tones: [
-      { waveform: 'sawtooth', startHz: 125, endHz: 46, durationSec: 0.19, gain: 0.042, filter: { type: 'lowpass', startHz: 520 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 125,
+        endHz: 46,
+        durationSec: 0.19,
+        gain: 0.042,
+        filter: { type: 'lowpass', startHz: 520 },
+      },
     ],
     noise: { filterType: 'bandpass', freqHz: 980, q: 1.3, durationSec: 0.16, gain: 0.03 },
     echoes: { count: 3, gapSec: 0.04, pitchRatio: 1.18, gainDecay: 0.74 },
@@ -328,7 +469,14 @@ export const monsterDeathRecipes: Record<MonsterKind, SfxRecipe> = {
   hellKnight: {
     minIntervalSec: 0.11,
     tones: [
-      { waveform: 'sawtooth', startHz: 175, endHz: 55, durationSec: 0.22, gain: 0.042, filter: { type: 'lowpass', startHz: 900 } },
+      {
+        waveform: 'sawtooth',
+        startHz: 175,
+        endHz: 55,
+        durationSec: 0.22,
+        gain: 0.042,
+        filter: { type: 'lowpass', startHz: 900 },
+      },
       { waveform: 'triangle', startHz: 645, endHz: 280, durationSec: 0.16, gain: 0.028 },
     ],
     noise: { filterType: 'bandpass', freqHz: 2050, q: 1.6, durationSec: 0.14, gain: 0.024 },

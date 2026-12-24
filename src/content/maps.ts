@@ -1058,5 +1058,7 @@ export function routesFor(geometry: Battlefield): [number, number][][] {
 }
 
 export function allPathsFor(geometry: Battlefield): [number, number][][] {
-  return geometry.returnPath ? [geometry.path, ...geometry.forks, geometry.returnPath] : [geometry.path, ...geometry.forks];
+  return geometry.returnPath
+    ? [geometry.path, ...geometry.forks, geometry.returnPath]
+    : [geometry.path, ...geometry.forks];
 }

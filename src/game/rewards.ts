@@ -14,7 +14,9 @@ export function defeatEnemy(state: GameState, enemy: Enemy, events: GameEvent[])
   enemy.rewarded = true;
   if (state.defense && state.defense.mode !== 'sandbox') {
     const survivingEggs = state.eggs.filter((egg) => egg.status !== 'escaped').length;
-    const otherLiving = state.enemies.some((other) => other !== enemy && !other.rewarded && !other.escaped && other.hp > 0);
+    const otherLiving = state.enemies.some(
+      (other) => other !== enemy && !other.rewarded && !other.escaped && other.hp > 0,
+    );
     const isFinalKill =
       carriedEggId !== null && survivingEggs === 1 && state.spawnSchedule.length === 0 && !otherLiving;
     events.push({ type: 'trophyStat', stat: 'lastEnemyCarriedLastEgg', value: isFinalKill ? 1 : 0 });

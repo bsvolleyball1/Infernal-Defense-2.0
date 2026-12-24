@@ -109,7 +109,8 @@ export function egg(value: unknown, legacy = false, geometry = map, count = 5): 
   const onReturnPath = value.onReturnPath === true;
   if (onReturnPath) check(Boolean(geometry.returnPath), 'Map has no return path.');
   if (value.progress !== null) progress(value.progress, geometry, routeId, onReturnPath);
-  if (value.status === 'nest') check(!own(value, 'routeId') && !own(value, 'onReturnPath'), 'A nest egg cannot have a route.');
+  if (value.status === 'nest')
+    check(!own(value, 'routeId') && !own(value, 'onReturnPath'), 'A nest egg cannot have a route.');
   if (value.carrier !== null) {
     // Original enemy ids were Math.random(), not integer entity ids.
     if (legacy) number(value.carrier, 'Legacy egg carrier');
@@ -261,7 +262,10 @@ export function validateState(value: unknown): asserts value is GameState {
         'Egg carrier reference is inconsistent.',
       );
       check((carrier.routeId ?? 0) === (item.routeId ?? 0), 'Egg carrier route is inconsistent.');
-      check((carrier.onReturnPath === true) === (item.onReturnPath === true), 'Egg carrier return path is inconsistent.');
+      check(
+        (carrier.onReturnPath === true) === (item.onReturnPath === true),
+        'Egg carrier return path is inconsistent.',
+      );
     }
   }
   for (const enemy of enemies.values()) {

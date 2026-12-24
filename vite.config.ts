@@ -40,9 +40,7 @@ export default defineConfig(({ command, mode, isPreview }) => ({
               skipWaiting: false,
               clientsClaim: false,
               navigateFallback: `${productionBase}index.html`,
-              navigateFallbackAllowlist: [
-                new RegExp(`^${productionBase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`),
-              ],
+              navigateFallbackAllowlist: [new RegExp(`^${productionBase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`)],
               navigateFallbackDenylist: [/^\/api\//, /^\/ws/],
               runtimeCaching: [],
             },

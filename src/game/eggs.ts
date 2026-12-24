@@ -296,7 +296,11 @@ function moveSeekingShade(
       direct: egg.direct,
     });
     const dist = Math.hypot(ex - originX, ey - originY);
-    if (!nearestDropped || dist < nearestDropped.dist || (dist === nearestDropped.dist && egg.id < nearestDropped.egg.id))
+    if (
+      !nearestDropped ||
+      dist < nearestDropped.dist ||
+      (dist === nearestDropped.dist && egg.id < nearestDropped.egg.id)
+    )
       nearestDropped = { egg, x: ex, y: ey, dist };
   }
   if (nearestDropped) {

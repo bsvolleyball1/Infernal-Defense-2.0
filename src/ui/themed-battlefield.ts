@@ -73,9 +73,7 @@ export function themedBattlefield(map: Battlefield, scenery = '', grid = false):
   }
   const entryArrows = [...entries.values()].join('');
   const hasReturn = Boolean(map.returnPath);
-  const returnD = map.returnPath
-    ? map.returnPath.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ')
-    : '';
+  const returnD = map.returnPath ? map.returnPath.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ') : '';
   const border = volcanic ? '#292332' : '#486245';
   const mid = volcanic ? '#8b7173' : '#b9aa79';
   const core = volcanic ? '#b69a90' : '#e0d0a0';

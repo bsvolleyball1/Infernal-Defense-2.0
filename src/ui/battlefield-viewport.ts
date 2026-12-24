@@ -29,7 +29,9 @@ export function battlefieldViewBox(
   return `${target.x - x / scale} ${target.y - y / scale} ${width / scale} ${height / scale}`;
 }
 
-function portraitFocusRect(world: Pick<Battlefield, 'width' | 'height' | 'placementBounds'>): ViewFocusRect | undefined {
+function portraitFocusRect(
+  world: Pick<Battlefield, 'width' | 'height' | 'placementBounds'>,
+): ViewFocusRect | undefined {
   const pb = world.placementBounds;
   if (!pb) return undefined;
   const pad = 10;
@@ -89,7 +91,8 @@ export class BattlefieldViewport {
       left: safe.left - area.left + sidePad,
       right: safe.right - area.left - sidePad,
       top: Math.max(safe.top, controls.bottom + topGap, status.bottom + topGap) - area.top,
-      bottom: Math.min(safe.bottom, dragons.top - bottomGap, spells.height ? spells.top - bottomGap : safe.bottom) - area.top,
+      bottom:
+        Math.min(safe.bottom, dragons.top - bottomGap, spells.height ? spells.top - bottomGap : safe.bottom) - area.top,
     };
     const pb = this.world.placementBounds;
     const landscapeFitBounds =

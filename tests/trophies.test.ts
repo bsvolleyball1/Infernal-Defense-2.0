@@ -158,21 +158,51 @@ describe('trophies', () => {
 
     const mixedT2 = wonBattle();
     mixedT2.towers = [
-      { type: 'fire', level: 2, cooldown: 0, position: { x: 100, y: 100 }, evolution: { colors: ['red', 'red'], form: 'red' } },
-      { type: 'ice', level: 2, cooldown: 0, position: { x: 150, y: 100 }, evolution: { colors: ['blue', 'blue'], form: 'blue' } },
+      {
+        type: 'fire',
+        level: 2,
+        cooldown: 0,
+        position: { x: 100, y: 100 },
+        evolution: { colors: ['red', 'red'], form: 'red' },
+      },
+      {
+        type: 'ice',
+        level: 2,
+        cooldown: 0,
+        position: { x: 150, y: 100 },
+        evolution: { colors: ['blue', 'blue'], form: 'blue' },
+      },
     ] as Tower[];
     expect(store.checkState(mixedT2).map((t) => t.id)).not.toContain('tier2SingleType');
 
     const t2 = wonBattle();
     t2.towers = [
-      { type: 'fire', level: 2, cooldown: 0, position: { x: 100, y: 100 }, evolution: { colors: ['red', 'red'], form: 'red' } },
-      { type: 'fire', level: 2, cooldown: 0, position: { x: 150, y: 100 }, evolution: { colors: ['red', 'red'], form: 'red' } },
+      {
+        type: 'fire',
+        level: 2,
+        cooldown: 0,
+        position: { x: 100, y: 100 },
+        evolution: { colors: ['red', 'red'], form: 'red' },
+      },
+      {
+        type: 'fire',
+        level: 2,
+        cooldown: 0,
+        position: { x: 150, y: 100 },
+        evolution: { colors: ['red', 'red'], form: 'red' },
+      },
     ] as Tower[];
     expect(store.checkState(t2).map((t) => t.id)).toContain('tier2SingleType');
 
     const t3 = wonBattle();
     t3.towers = [
-      { type: 'ice', level: 3, cooldown: 0, position: { x: 100, y: 100 }, evolution: { colors: ['blue', 'blue', 'blue'], form: 'blue' } },
+      {
+        type: 'ice',
+        level: 3,
+        cooldown: 0,
+        position: { x: 100, y: 100 },
+        evolution: { colors: ['blue', 'blue', 'blue'], form: 'blue' },
+      },
     ] as Tower[];
     expect(store.checkState(t3).map((t) => t.id)).toContain('tier3SingleType');
   });

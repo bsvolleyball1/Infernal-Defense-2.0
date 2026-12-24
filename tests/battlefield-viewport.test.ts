@@ -35,7 +35,13 @@ describe('full-viewport battlefield camera', () => {
     const areaWidth = 390;
     const areaHeight = 844;
     const bounds = { left: 72, right: 772, top: 8, bottom: 382 };
-    const [x, y, vw, vh] = battlefieldViewBox(areaHeight, areaWidth, bounds, { width: 888, height: 500, mobile: true }, true)
+    const [x, y, vw, vh] = battlefieldViewBox(
+      areaHeight,
+      areaWidth,
+      bounds,
+      { width: 888, height: 500, mobile: true },
+      true,
+    )
       .split(' ')
       .map(Number);
     const scale = areaHeight / vw;
@@ -50,7 +56,14 @@ describe('full-viewport battlefield camera', () => {
     const areaHeight = 844;
     const bounds = { left: 72, right: 772, top: 2, bottom: 388 };
     const focus = { x: 40, y: 90, width: 808, height: 320 };
-    const [x, y, vw, vh] = battlefieldViewBox(areaHeight, areaWidth, bounds, { width: 888, height: 500, mobile: true }, true, focus)
+    const [x, y, vw, vh] = battlefieldViewBox(
+      areaHeight,
+      areaWidth,
+      bounds,
+      { width: 888, height: 500, mobile: true },
+      true,
+      focus,
+    )
       .split(' ')
       .map(Number);
     const scale = areaHeight / vw;

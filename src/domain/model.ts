@@ -62,11 +62,7 @@ export type SinglePlayerLevel =
   | 'emberGauntlet'
   | 'endless';
 
-export type MultiplayerLevel =
-  | 'coopTwinBastion'
-  | 'coopCrossroads'
-  | 'vsMirrorGorge'
-  | 'vsObsidianGauntlet';
+export type MultiplayerLevel = 'coopTwinBastion' | 'coopCrossroads' | 'vsMirrorGorge' | 'vsObsidianGauntlet';
 
 export type Level = SinglePlayerLevel | MultiplayerLevel;
 

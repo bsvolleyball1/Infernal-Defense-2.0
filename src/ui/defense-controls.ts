@@ -194,5 +194,4 @@ export const permanentCommand = (button: HTMLElement): GameCommand => ({
   dragon: button.dataset.permanent as DragonType,
   node: Number(button.dataset.node),
 });
-export const formUpgradeCommand = (button: HTMLElement): FormUpgradeId =>
-  button.dataset.formUpgrade as FormUpgradeId;
+export const formUpgradeCommand = (button: HTMLElement): FormUpgradeId => button.dataset.formUpgrade as FormUpgradeId;

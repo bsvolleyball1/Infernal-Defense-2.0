@@ -138,8 +138,7 @@ export function renderLevelSelect(): void {
                 ? `No ${challengeDragonNames[map.challenge.dragon]}`
                 : `${challengeDragonNames[map.challenge.dragon]} only`
               : `${waves} waves`;
-      const shortMeta =
-        level === 'endless' ? 'Scaling waves' : map.challenge ? `${waves}w · ${hp}` : hp;
+      const shortMeta = level === 'endless' ? 'Scaling waves' : map.challenge ? `${waves}w · ${hp}` : hp;
       const displayName = id === 'tutorial' ? 'Tutorial' : map.name;
       return `
     <button class="level-card" data-level="${id}" title="${displayName} — ${baseTag} · ${scaleTag}. ${map.description}">
@@ -164,8 +163,7 @@ function snapToLevelTile(target: HTMLElement | null): void {
   const stageRect = stage.getBoundingClientRect();
   const targetRect = target.getBoundingClientRect();
   if (targetRect.top < stageRect.top + 8 || targetRect.bottom > stageRect.bottom - 8) {
-    const nextTop =
-      stage.scrollTop + (targetRect.top - stageRect.top) - (stage.clientHeight - targetRect.height) / 2;
+    const nextTop = stage.scrollTop + (targetRect.top - stageRect.top) - (stage.clientHeight - targetRect.height) / 2;
     const top = Math.max(0, nextTop);
     if (typeof stage.scrollTo === 'function') stage.scrollTo({ top, behavior: 'auto' });
     else stage.scrollTop = top;

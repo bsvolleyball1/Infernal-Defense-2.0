@@ -30,7 +30,11 @@ export function readRoomCodeFromUrl(): string | null {
   if (typeof window === 'undefined') return null;
   const raw = new URLSearchParams(window.location.search).get('room');
   if (!raw) return null;
-  const cleaned = raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  const cleaned = raw
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '')
+    .slice(0, 8);
   return cleaned || null;
 }
 
@@ -56,8 +60,7 @@ export class MultiplayerClient {
 
   async joinRoom(code: string, name: string): Promise<void> {
     const cleanCode = code.trim().toUpperCase();
-    const reconnectToken =
-      this.activeSession?.code === cleanCode ? this.activeSession.reconnectToken : undefined;
+    const reconnectToken = this.activeSession?.code === cleanCode ? this.activeSession.reconnectToken : undefined;
     await this.sendMessage({ type: 'joinRoom', code: cleanCode, name, reconnectToken });
   }
 

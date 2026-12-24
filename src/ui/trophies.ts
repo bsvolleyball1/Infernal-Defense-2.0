@@ -48,9 +48,7 @@ export function renderTrophies(snapshot: TrophyProgress): void {
     title.textContent = isUnlocked ? trophy.name : 'Hidden objective';
 
     const desc = document.createElement('small');
-    desc.textContent = isUnlocked
-      ? trophy.description
-      : 'Complete this secret challenge to reveal it.';
+    desc.textContent = isUnlocked ? trophy.description : 'Complete this secret challenge to reveal it.';
 
     const reward = document.createElement('span');
     reward.className = 'trophy-reward';
