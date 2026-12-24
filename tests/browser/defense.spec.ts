@@ -294,7 +294,7 @@ test('renders animated SVG visuals for all three spells and dragon beams/project
   state.defense!.mana = 500;
   state.towers[0] = { type: 'fire', level: 1, cooldown: 0 };
   state.towers[1] = { type: 'ice', level: 1, cooldown: 0, charges: 1, chargeTimer: 1000 };
-  state.enemies = [createEnemy(state, 'demon', 5000, 0.01, 1)];
+  state.enemies = [createEnemy(state, 'demon', 5000, 0.01, 3)];
   state.enemiesSummoned = 1;
   await putSave(page, state);
   await page.locator('#journeyResume').click();
