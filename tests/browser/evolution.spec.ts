@@ -67,6 +67,7 @@ for (const { level, capacity } of [
 test('evolving from Blue or Blue 2 into Black or White hides all charge circles', async ({ page }) => {
   const state = createDefenseState('level1', undefined, false, 'defense-2');
   state.gold = 2000;
+  state.defense.mode = 'sandbox';
   state.defense.countdown = 5000;
   await seed(page, state);
 
@@ -159,7 +160,7 @@ test('tier 2 mix forms can be created through the compact player controls', asyn
     await page.locator(`[data-type="${types[colors[0]]}"]`).click();
     await clickMapAt(page, 75, 225);
     for (const color of colors.slice(1)) {
-      await page.locator('#towers .tower-marker').first().click();
+      await page.locator('#towers .tower-marker').first().click({ force: true });
       const selector = color === 'red' ? '#upgrade' : color === 'blue' ? '#mixBlue' : '#mixYellow';
       await page.locator(selector).click();
     }

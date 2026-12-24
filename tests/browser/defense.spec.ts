@@ -198,7 +198,7 @@ for (const viewport of [
       await page.locator('#startTestMode').tap();
       await expect(page.locator('#gold')).toHaveText('∞');
       await expect(page.locator('#tutorialTree')).toHaveCount(1);
-      await expect(page.locator('[data-test-count]')).toHaveCount(17);
+      await expect(page.locator('[data-test-count]')).toHaveCount(18);
       await openPause(page);
       await page.locator('[data-test-count="imp"]').fill('0');
       await page.locator('[data-test-count="witch"]').fill('2');
@@ -290,6 +290,7 @@ test('renders animated SVG visuals for all three spells and dragon beams/project
   const state = createDefenseState();
   state.phase = 'battle';
   state.wave = 1;
+  state.defense!.maxMana = 500;
   state.defense!.mana = 500;
   state.towers[0] = { type: 'fire', level: 1, cooldown: 0 };
   state.towers[1] = { type: 'ice', level: 1, cooldown: 0, charges: 1, chargeTimer: 1000 };

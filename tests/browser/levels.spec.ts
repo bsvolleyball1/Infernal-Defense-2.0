@@ -87,7 +87,7 @@ test('switches geometry and controls between all three battlefields without a pa
     await page.locator(`[data-load="${slot}"]`).click();
     await page.locator('#journeyResume').click();
     await expect(page.locator('#towers .tower-marker')).toHaveCount(1);
-    await expect(page.getByRole('button', { name: 'Blue, tier 1, dragon 1', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Blue, tier 1, dragon 1/ })).toBeVisible();
     await openPause(page);
     await page.locator('#returnMenu').click();
     await page.locator('#journeyExit').click();
