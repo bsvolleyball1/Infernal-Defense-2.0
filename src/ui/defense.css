@@ -1,0 +1,660 @@
+#spellControls[hidden],
+#testControls[hidden],
+#manaStat[hidden],
+.battle-toolbar [hidden],
+.actions[hidden],
+#upgradeChoices[hidden],
+.actions #directUpgradeChoices[hidden] {
+  display: none;
+}
+.battle-toolbar {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+.shell:has(#pauseOverlay:not([hidden])) .battle-toolbar {
+  z-index: 30;
+}
+.battle-toolbar [inert] {
+  opacity: 0.25;
+}
+.tower-charge-indicator {
+  pointer-events: none;
+}
+.tower-charge-indicator[visibility='hidden'] {
+  display: none;
+}
+.tower-charge-ring {
+  stroke: #7de5ff;
+  stroke-width: 1;
+  stroke-opacity: 0.28;
+  stroke-dasharray: 3 3;
+}
+.tower-charge-indicator.has-charges .tower-charge-ring {
+  stroke-opacity: 0.55;
+}
+.tower-charge-indicator.at-capacity .tower-charge-ring {
+  stroke: #b8f5ff;
+  stroke-opacity: 0.72;
+}
+.tower-charge-orbit {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: tower-charge-orbit 3.2s linear infinite;
+}
+.tower-charge-indicator.at-capacity .tower-charge-orbit {
+  animation-duration: 2.1s;
+}
+.tower-marker[aria-disabled='true'] .tower-charge-orbit {
+  animation-play-state: paused;
+}
+.tower-charge-orb.is-charged .tower-charge-orb-glow {
+  fill: #5bd9ff;
+  fill-opacity: 0.42;
+  animation: tower-charge-orb-pulse 0.9s ease-in-out infinite alternate;
+}
+.tower-charge-orb.is-charged .tower-charge-orb-core {
+  fill: #e8fcff;
+  stroke: #2daee0;
+  stroke-width: 1.1;
+}
+.tower-charge-orb.is-empty .tower-charge-orb-glow {
+  fill: none;
+}
+.tower-charge-orb.is-empty .tower-charge-orb-core {
+  fill: #132c37;
+  fill-opacity: 0.55;
+  stroke: #7de5ff;
+  stroke-opacity: 0.45;
+  stroke-width: 0.9;
+  stroke-dasharray: 2 1.5;
+}
+.tower-charge-badge {
+  fill: #153744;
+  stroke: #9deaff;
+  stroke-width: 1;
+}
+.tower-charge-count {
+  fill: #effcff;
+  font: 700 8px sans-serif;
+  text-anchor: middle;
+}
+.tower-charge-indicator.has-charges .tower-charge-badge {
+  animation: tower-charge-pulse 1.2s ease-in-out infinite alternate;
+}
+.tower-charge-indicator.at-capacity .tower-charge-badge {
+  animation-duration: 0.7s;
+}
+@keyframes tower-charge-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes tower-charge-orb-pulse {
+  from {
+    fill-opacity: 0.28;
+    r: 4.8px;
+  }
+  to {
+    fill-opacity: 0.6;
+    r: 6.2px;
+  }
+}
+@keyframes tower-charge-pulse {
+  from {
+    fill: #153744;
+    stroke-width: 1;
+  }
+  to {
+    fill: #277f98;
+    stroke-width: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tower-charge-orbit,
+  .tower-charge-orb.is-charged .tower-charge-orb-glow,
+  .tower-charge-indicator.has-charges .tower-charge-badge {
+    animation: none;
+  }
+}
+.battle-shortcuts {
+  display: contents;
+}
+#battleMiddle {
+  position: absolute;
+  top: var(--safe-top);
+  left: var(--safe-left);
+}
+#battleSpells,
+#battleDragons {
+  position: absolute;
+  bottom: calc(var(--safe-bottom) + 5px);
+}
+#battleSpells {
+  left: var(--safe-left);
+}
+#battleDragons {
+  right: var(--safe-right);
+}
+.towerlist,
+.spell-buttons,
+#battleControls .controls {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 0;
+}
+#spellControls {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#spellControls h3 {
+  display: none;
+}
+.tower,
+.spell-buttons button,
+#battleControls .mini {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #c6c6b299;
+  border-radius: 50%;
+  color: var(--ink);
+  background: #111a16dc;
+  box-shadow: 0 2px 8px #0008;
+  cursor: pointer;
+  pointer-events: auto;
+  font-family: inherit;
+}
+.tower:hover,
+.spell-buttons button:hover:not(:disabled),
+#battleControls .mini:hover {
+  border-color: var(--gold);
+}
+.tower.selected,
+.spell-buttons button[aria-pressed='true'] {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px #e0b45f66;
+}
+.tower:disabled,
+.spell-buttons button:disabled,
+#battleControls .mini:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.tower .towerrow {
+  display: contents;
+}
+.tower .towerrow > div,
+.tower .towerdesc {
+  display: none;
+}
+.tower .orb,
+.spell-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  border-radius: 50%;
+  font-size: 22px;
+}
+.tower .dragon-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+.tower .price,
+.spell-cost {
+  display: block;
+  position: absolute;
+  right: -3px;
+  bottom: -5px;
+  width: auto;
+  min-width: 24px;
+  padding: 2px 4px;
+  border: 1px solid #7c765e;
+  border-radius: 8px;
+  background: #1a211a;
+  color: var(--gold);
+  font: 9px 'DM Mono';
+  text-align: center;
+  white-space: nowrap;
+}
+#battleControls #pause {
+  position: relative;
+  z-index: 22;
+}
+#battleControls #start {
+  font-size: 0;
+}
+#battleControls #start::before {
+  content: '➤';
+  font-size: 22px;
+  color: var(--gold);
+}
+#battleControls #speed {
+  font: 13px 'DM Mono';
+  white-space: nowrap;
+}
+#battleStatus {
+  position: absolute;
+  top: var(--safe-top);
+  right: var(--safe-right);
+  z-index: 4;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - var(--safe-left) - var(--safe-right) - 156px);
+  padding: 8px 12px;
+  border: 1px solid #a3ac8744;
+  border-radius: 8px;
+  background: #111a16dc;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+#battleStatus .stats {
+  flex-wrap: nowrap;
+  gap: 10px;
+  width: auto;
+  font-size: 0;
+}
+#battleStatus .stats > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  font-size: 0;
+}
+#battleStatus .stats > span::before {
+  font-size: 12px;
+}
+#battleStatus .stats > span:first-child::before {
+  content: '✦';
+}
+#battleStatus .stats[data-mode='defense'] > span:first-child::before {
+  content: '🥩';
+}
+#battleStatus .stats > span:nth-child(2)::before {
+  content: '◉';
+}
+#battleStatus .stats > span:nth-child(3)::before {
+  content: '♥';
+}
+#battleStatus #manaStat::before {
+  content: '✧';
+}
+#battleStatus .stats b {
+  margin: 0;
+  font: 12px 'DM Mono';
+}
+#battleStatus .nest {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+#battleStatus .nestrow span {
+  display: none;
+}
+#battleStatus #hpText {
+  font: 10px 'DM Mono';
+}
+#battleStatus .nestbar {
+  margin: 0;
+  width: 32px;
+  height: 5px;
+}
+.summon-control {
+  cursor: pointer;
+  filter: drop-shadow(0 2px 4px #0008);
+}
+.summon-control[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.55;
+}
+.actions {
+  position: fixed;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: calc(100% - var(--safe-left) - var(--safe-right));
+  max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
+  overflow: auto;
+  margin: 0;
+  transform: translate(-50%, -100%);
+  padding: 6px;
+  border: 1px solid #6e805f;
+  border-radius: 8px;
+  background: #191f19ed;
+  box-shadow: 0 4px 12px #0009;
+}
+.actions[data-placement='below'] {
+  transform: translate(-50%, 0);
+}
+.shell[data-pause-open] .actions {
+  display: none;
+}
+#actionCost {
+  font: 12px 'DM Mono';
+  white-space: nowrap;
+}
+#actionCost:empty {
+  display: none;
+}
+.actions .btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 18px;
+}
+.actions .btn.secondary {
+  margin: 0;
+}
+.actions .mix-button {
+  grid-template-rows: 16px 18px;
+  height: 44px;
+  gap: 0;
+  font-size: 12px;
+  line-height: 1;
+}
+.actions .mix-button[hidden] {
+  display: none;
+}
+.actions #directUpgradeChoices {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.actions .tier-three-choice {
+  border-color: var(--choice-color);
+  border-top-width: 3px;
+  background: #222a21;
+  color: var(--ink);
+}
+.actions .tier-three-choice .mix-glyph {
+  color: var(--choice-color);
+  font-size: 9px;
+}
+.actions .tier-three-choice:hover {
+  background: color-mix(in srgb, var(--choice-color) 15%, #222a21);
+}
+.actions .mix-glyph {
+  font: 700 12px 'DM Mono';
+  color: var(--gold);
+}
+.actions .mix-result {
+  max-width: 38px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 8px;
+  color: #cbd3bd;
+}
+.selected-info {
+  display: none;
+}
+.actions:not([hidden]):has(#upgradeChoices:not([hidden])) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  width: min(310px, calc(100vw - var(--safe-left) - var(--safe-right)));
+}
+#upgradeChoices {
+  flex: 1 0 100%;
+  min-width: 0;
+  padding: 6px;
+  border-top: 1px solid #6e805f;
+}
+#upgradeChoices > strong {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  color: var(--gold);
+}
+.upgrade-choice-buttons {
+  display: flex;
+  gap: 5px;
+}
+.upgrade-choice-buttons button {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 6px;
+  border: 1px solid var(--choice-color);
+  border-top-width: 4px;
+  border-radius: 5px;
+  background: #222a21;
+  color: var(--ink);
+  font: 700 12px 'DM Sans';
+  cursor: pointer;
+}
+.upgrade-choice-buttons button:hover {
+  background: color-mix(in srgb, var(--choice-color) 15%, #222a21);
+}
+.upgrade-choice-buttons small {
+  display: block;
+  margin-top: 4px;
+  color: #c0c7b1;
+  font-size: 10px;
+  font-weight: 400;
+}
+[data-upgrade-cancel] {
+  margin-top: 5px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: #c0c7b1;
+  font: 12px 'DM Sans';
+  cursor: pointer;
+}
+.tower-grid-cell {
+  fill: #dce1bc;
+  fill-opacity: 0.035;
+  stroke: #dce1bc;
+  stroke-opacity: 0.2;
+  stroke-width: 0.6;
+}
+.tower-grid-cell.blocked {
+  fill-opacity: 0;
+  stroke-opacity: 0.06;
+}
+.test-roster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.test-roster label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 4px;
+}
+.test-roster input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #6e805f;
+  background: #172017;
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 8px;
+}
+.upgrade-tree {
+  margin: 24px 0;
+  text-align: left;
+}
+.upgrade-tree h3 {
+  font: 20px 'Uncial Antiqua';
+  color: var(--gold);
+}
+.upgrade-tree p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.upgrade-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.upgrade-row small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.upgrade-row button {
+  flex-shrink: 0;
+  min-height: 44px;
+  border: 1px solid #6e805f;
+  background: #273027;
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.upgrade-row button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (max-width: 600px) {
+  .towerlist,
+  .spell-buttons,
+  #battleControls .controls {
+    gap: 4px;
+  }
+}
+@media (max-width: 520px) {
+  #battleStatus {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-items: end;
+    align-items: center;
+    gap: 4px 8px;
+    padding: 6px 8px;
+  }
+  #battleStatus .stats {
+    display: contents;
+  }
+  #battleStatus .stats > span,
+  #battleStatus .nest {
+    min-height: 16px;
+    line-height: 16px;
+  }
+  #battleStatus #manaStat {
+    grid-column: 1 / 2;
+    grid-row: 2;
+  }
+  #battleStatus .nest {
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
+}
+@media (max-width: 480px) {
+  .test-roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .upgrade-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+@media (max-width: 420px) {
+  .actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+#battleMiddle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.mp-hud {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  pointer-events: none;
+}
+.vs-opponent {
+  padding: 4px 8px;
+  border: 1px solid #a3ac8744;
+  border-radius: 7px;
+  background: #111a16dc;
+  color: var(--ink);
+  font: 10px 'DM Mono';
+  white-space: nowrap;
+}
+.vs-send-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  pointer-events: auto;
+}
+.vs-send-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid #c6c6b299;
+  border-radius: 8px;
+  background: #111a16e6;
+  color: var(--ink);
+  font: 11px 'DM Sans';
+  cursor: pointer;
+}
+.vs-send-btn small {
+  color: var(--gold);
+  font: 10px 'DM Mono';
+}
+.vs-send-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+.vs-send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.tower-marker[data-owner='partner'] .tower-aura {
+  stroke: #7ec5df;
+  stroke-width: 2.5;
+  stroke-dasharray: 4 2;
+}
+@media (max-width: 520px) {
+  .vs-send-btn {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+}
+

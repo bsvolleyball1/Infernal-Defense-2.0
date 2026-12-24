@@ -1,0 +1,6 @@
+{
+  "name": "Infernal Defense — Emberfall",
+  "description": "Defend the dragon nest in Infernal Defense.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

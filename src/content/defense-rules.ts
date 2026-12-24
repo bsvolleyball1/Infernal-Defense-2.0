@@ -1,0 +1,80 @@
+/** Latest main gameplay rules, kept separate from the original battle balance. */
+export const defenseRules = {
+  startingEggs: 3,
+  maximumEggs: 6,
+  maximumDragonLevel: 6,
+  maximumUpgradeRank: 1000,
+  placementManaPerRank: 5,
+  manaPerSecond: 5,
+  spellCost: 150,
+  spellCooldownMs: 5000,
+  waveCountdownMs: 5000,
+  postSpawnWaveDelayMs: 5000,
+  waveDelayRateMultiplier: 0.95,
+  earlyWaveManaPerSecond: 10,
+  earlyWaveManaPerRank: 0.05,
+  bonusDamagePerLevel: 0.1,
+  bonusRangePerLevel: 0.1,
+  bonusManaPerSecondPerLevel: 0.5,
+  bonusFoodPerSecondPerLevel: 0.5,
+  bonusGoldPerSecondPerLevel: 0.25,
+  eggReturnMs: 60000,
+  eggReturnFactorPerRank: 0.99,
+  directDistanceUnit: 50,
+  baseMana: 200,
+  manaPerTotalManaRank: 25,
+  startingManaPerRank: 5,
+  startingFoodPerRank: 15,
+  dragonPlacementFood: 50,
+  dragonUpgradeFood: 55,
+  dragonUpgradeFoodPerTier: 5,
+  dragonCostFactorPerRank: 0.99,
+  enemySpeedFactorPerRank: 0.99,
+  slowAndStunPerRank: 0.01,
+  baseDragonLevel: 3,
+  nonAttackRankBonus: 0.01,
+  enemyKillFood: 6,
+  killFoodBonusPerRank: 0.01,
+  fireRainDamage: 25,
+  fireRainDamagePerRank: 0.1,
+  fireRainRadius: 100,
+  fireRainDurationMs: 1150,
+  fireRainImpactDelayMs: 500,
+  poisonCloudRadius: 200,
+  poisonCloudDurationMs: 3000,
+  poisonCloudHealthFraction: 0.05,
+  poisonSpellDamagePerRank: 0.05,
+  poisonSpellSlowPerRank: 0.05,
+  iceFreezeBaseMs: 1000,
+  iceFreezePerRank: 0.05,
+  iceFreezeOnHitMs: 1000,
+  poisonSlowMs: 3000,
+  poisonTickMs: 1000,
+  manaRegenPerRank: 0.1,
+  poisonShotIntervalMs: 250,
+  poisonShotHealthFraction: 0.01,
+  fireWaveCooldownMs: 1000,
+  fireWaveVisualMs: 350,
+  iceChargeIntervalMs: 1000,
+  chargedBurstIntervalMs: 150,
+  projectileOriginOffset: 18,
+  projectileSpeed: 5,
+  projectileHitSlop: 3,
+  slowMultiplier: 0.5,
+  spellNudge: 20,
+  summonCap: 500,
+  defaultSummonClockMs: 5000,
+  balanceEpsilon: 1e-7,
+} as const;
+
+export function upgradedEggCount(rank = 0): number {
+  return Math.min(defenseRules.maximumEggs, defenseRules.startingEggs + rank);
+}
+
+export function eggReturnDelay(rank: number): number {
+  return Math.round(defenseRules.eggReturnMs * Math.pow(defenseRules.eggReturnFactorPerRank, rank));
+}
+
+export function maximumMana(totalManaRank: number): number {
+  return defenseRules.baseMana + defenseRules.manaPerTotalManaRank * totalManaRank;
+}
