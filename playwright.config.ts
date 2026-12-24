@@ -28,6 +28,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npm run preview -- --port 4173',
     url: 'http://127.0.0.1:4173/Infernal-Defense/',
+    env: { VITE_BASE_PATH: '/Infernal-Defense/' },
     reuseExistingServer: false,
     timeout: 120_000,
   },

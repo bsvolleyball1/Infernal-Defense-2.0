@@ -1,7 +1,8 @@
 import { defineConfig, defaultExclude } from 'vitest/config';
 import { VitePWA } from 'vite-plugin-pwa';
 
-const productionBase = process.env.VITE_BASE_PATH || '/';
+const rawBase = process.env.VITE_BASE_PATH || '/';
+const productionBase = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
 export default defineConfig(({ command, mode, isPreview }) => ({
   base: command === 'build' || isPreview ? productionBase : '/',
