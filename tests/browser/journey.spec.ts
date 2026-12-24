@@ -139,11 +139,13 @@ test('ending an attempt is explicit and preserves player progress', async ({ pag
   await page.locator('[data-level="meadow"]').click();
   await openPause(page);
   await page.locator('#returnMenu').click();
-  page.once('dialog', (dialog) => dialog.dismiss());
   await page.locator('#abandonBattle').click();
+  await expect(page.locator('#confirmDialog')).toBeVisible();
+  await page.locator('#confirmCancel').click();
   expect((await saved(page)).journey.activeBattle).toBe(true);
-  page.once('dialog', (dialog) => dialog.accept());
   await page.locator('#abandonBattle').click();
+  await expect(page.locator('#confirmDialog')).toBeVisible();
+  await page.locator('#confirmAccept').click();
   expect((await saved(page)).journey).toEqual({ activeBattle: false, completedLevels: [] });
   await expect(page.locator('[data-level="volcanic"]')).toBeEnabled();
   await page.locator('[data-level="volcanic"]').click();
@@ -173,8 +175,9 @@ test('failed level selection or abandonment keeps the previous journey intact', 
   await page.locator('#returnMenu').click();
   const active = await saved(page);
   await failWrites(page);
-  page.once('dialog', (dialog) => dialog.accept());
   await page.locator('#abandonBattle').click();
+  await expect(page.locator('#confirmDialog')).toBeVisible();
+  await page.locator('#confirmAccept').click();
   expect(await saved(page)).toEqual(active);
   await expect(page.locator('[data-level="volcanic"]')).toBeDisabled();
 });

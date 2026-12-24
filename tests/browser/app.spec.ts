@@ -199,8 +199,8 @@ test('reload restores an exact battle with enemies, effects, carriers and projec
   await expect(page.locator('#pauseOverlay')).toBeVisible();
   await expect(page.locator('#enemies > g')).toHaveCount(2);
   await expect(page.locator('#enemies > g .enemy-icon')).toHaveCount(2);
-  await expect(page.locator('#enemies > g .enemy-icon').nth(0)).toHaveAttribute('href', /gargoyle/);
-  await expect(page.locator('#enemies > g .enemy-icon').nth(1)).toHaveAttribute('href', /imp/);
+  await expect(page.locator('#enemies > g .enemy-icon').nth(0)).toHaveAttribute('href', /imp/);
+  await expect(page.locator('#enemies > g .enemy-icon').nth(1)).toHaveAttribute('href', /gargoyle/);
   await expect(page.locator('#eggObjects > g')).toHaveCount(5);
   await openPause(page);
   await page.locator('#saveProgress').click();

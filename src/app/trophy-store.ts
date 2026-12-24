@@ -102,7 +102,7 @@ export class TrophyStore {
   }
 
   checkState(state: GameState, journey?: JourneyProgress): TrophyDefinition[] {
-    if (state.defense?.mode === 'sandbox') return [];
+    if (!state.defense || state.defense.mode === 'sandbox') return [];
     const newlyUnlocked: TrophyDefinition[] = [];
 
     if (state.bankedGold >= 5000 || state.gold >= 5000) this.unlock('gold5000', newlyUnlocked);
